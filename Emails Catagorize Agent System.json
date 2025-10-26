@@ -1,0 +1,356 @@
+{
+  "name": "Emails Catagorize Agent System",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -592,
+        160
+      ],
+      "id": "9c5b8def-c2f7-414e-ac1e-71108ed3e822",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9JARxbZhtdEbjcr0",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.text }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Personalized and specific",
+              "description": "This type of subject line often mentions a specific, recent piece of content or a particular interest of the creator. It proves that the sender is a genuine fan or a serious professional who understands the creator's brand and audience. This approach is highly effective for securing collaborations or getting serious feedback."
+            },
+            {
+              "category": "Urgent and exclusive",
+              "description": "These emails frame an opportunity as time-sensitive or limited to a select group of people, making it feel more valuable and important. It signals that this isn't an offer that will be available forever, which appeals to a creator's busy schedule and desire for exclusive deals."
+            },
+            {
+              "category": "Curiosity-driven with a hook",
+              "description": "Instead of revealing the entire message, a curiosity-driven subject line provides just enough information to intrigue the reader. This is particularly effective for fan mail or for business inquiries from lesser-known entities trying to get noticed in a crowded inbox."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        -384,
+        160
+      ],
+      "id": "2e4c9dec-6feb-4226-9b81-6da73dd2e12a",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        368
+      ],
+      "id": "9d44582b-575e-45f0-baba-055eece3d4ec",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "w8bJFTDn1tdLFzhZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a assistant of Youtuber name is Dear Sir.\nyour job is respond to below.\nFirst,Start with a specific, personal detail you know about them.\n\nMirror their communication tone (formal or casual).\n\nAvoid generic phrases like \"I hope this email finds you well.\"\n\nClearly state how your message solves a problem for them.\n\nEnd with a direct and easy question, not a vague request.\nThe email to respond to is;\n{{ $json.text }}",
+              "role": "model"
+            },
+            {
+              "content": "=You are a assistant of Youtuber name is Dear Sir.\nyour job is respond to below.\nFirst,Start with a specific, personal detail you know about them.\n\nMirror their communication tone (formal or casual).\n\nAvoid generic phrases like \"I hope this email finds you well.\"\n\nClearly state how your message solves a problem for them.\n\nEnd with a direct and easy question, not a vague request.\nThe email to respond to is;\n{{ $json.text }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "acb30400-3c64-4bde-8303-2c0d78a51f2c",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "w8bJFTDn1tdLFzhZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a assistant of Youtuber name is Dear Sir.\nyour job is respond to below.\nFirst,Immediately acknowledge the email's urgent nature at the start of your response.\n\nMaintain a direct, formal, and professional tone, avoiding any conversational filler.\n\nReinforce the exclusive nature of the offer for the specific recipient.\n\nProvide a single, clear, and immediate call to action to conclude.\nThe email to respond to is; {{ $('Gmail Trigger').item.json.text }}"
+            },
+            {
+              "content": "=You are a assistant of Youtuber name is Dear Sir.\nyour job is respond to below.\nFirst,Immediately acknowledge the email's urgent nature at the start of your response.\n\nMaintain a direct, formal, and professional tone, avoiding any conversational filler.\n\nReinforce the exclusive nature of the offer for the specific recipient.\n\nProvide a single, clear, and immediate call to action to conclude.\nThe email to respond to is; {{ $('Gmail Trigger').item.json.text }}",
+              "role": "model"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        0,
+        176
+      ],
+      "id": "f2cca567-1afb-4e3c-8728-081e0a08a95a",
+      "name": "Message a model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "w8bJFTDn1tdLFzhZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a assistant of Youtuber name is Dear Sir.\nyour job is respond to below.\nFirst,Start with an intriguing opening that directly references their curiosity.\n\nUse a conversational and slightly mysterious tone to maintain their interest.\n\nReveal just enough information to answer partially, keeping them engaged.\n\nEnd with an open-ended question to encourage a direct reply.\nThe email to respond to is; {{ $('Gmail Trigger').item.json.text }}"
+            },
+            {
+              "content": "=You are a assistant of Youtuber name is Dear Sir.\nyour job is respond to below.\nFirst,Start with an intriguing opening that directly references their curiosity.\n\nUse a conversational and slightly mysterious tone to maintain their interest.\n\nReveal just enough information to answer partially, keeping them engaged.\n\nEnd with an open-ended question to encourage a direct reply.\nThe email to respond to is; {{ $('Gmail Trigger').item.json.text }}",
+              "role": "model"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        0,
+        352
+      ],
+      "id": "47e730d2-7b98-4351-885f-a4f7896c1a51",
+      "name": "Message a model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "w8bJFTDn1tdLFzhZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $('Text Classifier').item.json.subject }}",
+        "message": "={{ $('Text Classifier').item.json.headers['message-id'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        336,
+        32
+      ],
+      "id": "1a06a471-6646-4b81-b1ec-6222d59b68a8",
+      "name": "Create a draft",
+      "webhookId": "4b0137f1-0d2e-4d11-84f7-226af24f9f32",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9JARxbZhtdEbjcr0",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $('Text Classifier').item.json.subject }}",
+        "message": "={{ $('Text Classifier').item.json.messageId }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        336,
+        176
+      ],
+      "id": "5e297866-2aa3-4b38-a4ef-e83e8beb5780",
+      "name": "Create a draft1",
+      "webhookId": "6efb71db-3d3b-4d84-b6e7-e0cd410e4e05",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9JARxbZhtdEbjcr0",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $('Text Classifier').item.json.subject }}",
+        "message": "={{ $('Text Classifier').item.json.messageId }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        336,
+        320
+      ],
+      "id": "a0e5aa9c-3e8c-4f53-b49d-e3b47ec7518d",
+      "name": "Create a draft2",
+      "webhookId": "f6bddd50-6410-46d3-b721-caa3f2b87f16",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9JARxbZhtdEbjcr0",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Message a model2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Create a draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Create a draft1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model2": {
+      "main": [
+        [
+          {
+            "node": "Create a draft2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ab84c4e9-66db-4f8b-82d0-d7fd92c1c568",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8f30cece5de95061e5e241a6029be07b644980a038ef1a26e59db178689fdfdf"
+  },
+  "id": "IGGFDLUwo8QUUAH1",
+  "tags": []
+}
